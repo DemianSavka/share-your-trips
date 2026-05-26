@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мій Профіль - Share Your Trips</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: default;
+        }
+        .accordion-header h2 { margin: 0; font-size: 1.3rem; }
+        .chevron-icon {
+            display: none; 
+            transition: transform 0.3s ease;
+            color: var(--primary-color);
+        }
+
+        @media (min-width: 1200px) {
+            .profile-page .container {
+                width: 1650px !important;      
+                max-width: 75% !important;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .profile-main-layout {
+                display: flex;
+                gap: 25px; 
+                align-items: flex-start;
+                height: calc(100vh - 100px); 
+                overflow: hidden; 
+                padding-bottom: 20px;
+                margin-top: 30px;
+            }
+
+            .profile-sidebar-fixed {
+                flex: 0 0 390px; 
+                height: auto;
+            }
+
+            .profile-scroll-column {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+                background: var(--bg-card);
+                border: 1px solid var(--border-color);
+                border-radius: 12px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+                overflow: hidden;
+            }
+
+            .profile-scroll-column .accordion-header {
+                margin: 0;
+                padding: 20px;
+                background: var(--bg-card);
+                border-bottom: 1px solid var(--border-color);
+                z-index: 10;
+            }
+
+            .profile-routes-list {
+                flex: 1;
+                overflow-y: auto;
+                padding: 20px;
+            }
+
+            .profile-routes-list::-webkit-scrollbar { width: 6px; }
+            .profile-routes-list::-webkit-scrollbar-track { background: transparent; }
+            .profile-routes-list::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+            .profile-routes-list::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        }
+
+        @media (max-width: 992px) {
+            .profile-main-layout {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                padding-top: 20px;
+            }
+            .profile-sidebar-fixed { width: 100%; }
+            .profile-card { width: 100%; }
+            
+            .profile-scroll-column {
+                background: var(--bg-card);
+                border: 1px solid var(--border-color);
+                border-radius: 12px;
+                padding: 15px;
+            }
+            .accordion-header { cursor: pointer; margin-bottom: 0; }
+            .accordion-header h2 { font-size: 1.2rem; }
+            .chevron-icon { display: block; }
+            
+            .profile-routes-list {
+                display: none; 
+                margin-top: 15px;
+                border-top: 1px dashed var(--border-color);
+                padding-top: 15px;
+            }
+            .profile-routes-list.active { display: block; }
+            .accordion-header.active .chevron-icon { transform: rotate(180deg); }
+        }
+    </style>
+</head>
+<body class="profile-page">
+
+    <header class="site-header">
+        <div class="container header-content" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <a href="/" class="logo" style="text-decoration: none;">Share Your Trips <i class="fa-solid fa-car-side"></i></a>
+            
+            <button id="theme-toggle" class="theme-btn" title="Змінити тему">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="profile-main-layout">
+            
+            <div class="profile-sidebar-fixed">
+                <div class="profile-card">
+                    <h2 style="text-align: center;"><i class="fa-solid fa-user"></i> Мій кабінет</h2>
+                    
+                    <div class="profile-avatar-wrapper">
+                        <img id="profile-avatar" src="" alt="Avatar">
+                    </div>
+
+                    <div class="profile-info">
+                        <label>Ім'я користувача:</label>
+                        <h3 id="profile-name">Завантаження...</h3>
+                        <label>Дата реєстрації:</label>
+                        <p id="profile-date" style="color: #666; font-size: 0.9rem; margin-bottom: 15px;">...</p>
+                        <label>Email:</label>
+                        <p id="profile-email">Завантаження...</p>
+                    </div>
+
+                    <div class="profile-actions">
+                        <button id="edit-btn" class="btn-sys btn-sys-primary" style="margin-bottom: 10px;">
+                            <i class="fa-solid fa-pen"></i> Редагувати профіль
+                        </button>
+                        <button id="logout-btn-page" class="btn-sys btn-sys-outline-danger">
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i> Вийти з акаунту
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-scroll-column">
+                <div class="accordion-header" onclick="toggleAccordion('created-routes')">
+                    <h2><i class="fa-solid fa-hammer"></i> Створені мною</h2>
+                    <i class="fa-solid fa-chevron-down chevron-icon"></i>
+                </div>
+                <div id="created-routes-content" class="profile-routes-list">
+                    <div id="created-routes-grid" class="routes-grid">
+                        <p style="color: var(--text-muted);">Завантаження...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-scroll-column">
+                <div class="accordion-header" onclick="toggleAccordion('saved-routes')">
+                    <h2><i class="fa-solid fa-star"></i> Збережені маршрути</h2>
+                    <i class="fa-solid fa-chevron-down chevron-icon"></i>
+                </div>
+                <div id="saved-routes-content" class="profile-routes-list">
+                    <div id="saved-routes-grid" class="routes-grid">
+                        <p style="color: var(--text-muted);">Завантаження...</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="edit-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-edit">&times;</span>
+            <h2>Редагування профілю</h2>
+            
+            <form id="edit-profile-form">
+                <label>Ваше ім'я:</label>
+                <input type="text" id="edit-username" required>
+
+                <label>Email:</label>
+                <input type="email" id="edit-email" required>
+
+                <label>Поточний пароль (потрібен для зміни пароля):</label>
+                <input type="password" id="edit-old-password" placeholder="Введіть старий пароль">
+
+                <label>Новий пароль:</label>
+                <input type="password" id="edit-new-password" placeholder="Залиште пустим, якщо не змінюєте">
+
+                <label>Змінити фото:</label>
+                <div class="custom-file-upload">
+                    <label for="edit-avatar" class="file-label">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Завантажити фото
+                    </label>
+                    <input type="file" id="edit-avatar" accept="image/*" style="display: none;">
+                    <span id="file-name-display">Файл не вибрано</span>
+                </div>
+
+                <button type="submit" class="btn-save-edit" style="width: 100%; padding: 12px; background: var(--primary-color); border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 15px;"><i class="fa-solid fa-floppy-disk"></i> Зберегти зміни</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleAccordion(sectionPrefix) {
+            if (window.innerWidth <= 992) {
+                const header = event.currentTarget;
+                const content = document.getElementById(sectionPrefix + '-content');
+                header.classList.toggle('active');
+                content.classList.toggle('active');
+            }
+        }
+    </script>
+
+    <script src="js/theme.js"></script>
+    <script src="js/ui.js"></script>   
+    <script src="js/api.js"></script>  
+    <script src="js/profile.js"></script>
+</body>
+</html>

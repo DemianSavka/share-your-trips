@@ -1,0 +1,13 @@
+.theme-btn {
+    background: transparent; border: none; color: var(--header-text); font-size: 1.4rem;
+    cursor: pointer; margin-right: 20px; transition: transform 0.2s, color 0.2s;
+    display: flex; align-items: center;
+}
+.theme-btn:hover { transform: scale(1.1); color: var(--accent-color); }
+
+body.dark-theme .leaflet-layer,
+body.dark-theme .leaflet-control-zoom-in,
+body.dark-theme .leaflet-control-zoom-out,
+body.dark-theme .leaflet-control-attribution {
+    filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}

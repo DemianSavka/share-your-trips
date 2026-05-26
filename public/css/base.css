@@ -1,0 +1,14 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    display: flex; flex-direction: column;
+    height: 100vh; overflow: hidden; 
+}
+
+body.profile-page { overflow-y: auto !important; height: auto !important; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
